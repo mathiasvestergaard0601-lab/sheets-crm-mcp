@@ -7,7 +7,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
-    "test": "NODE_ENV=test tsx --test src/server.test.ts",
+    "test": "tsx --test src/server.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

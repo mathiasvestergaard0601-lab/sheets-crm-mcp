@@ -1,5 +1,6 @@
 import express, { Request, Response } from "express";
 import { timingSafeEqual } from "node:crypto";
+import { pathToFileURL } from "node:url";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createMcpServer } from "./server.js";
 import { ContactStore, MemoryStore, SheetsStore } from "./store.js";
@@ -86,7 +87,8 @@ export function createApp(store: ContactStore, secret: string) {
   return app;
 }
 
-if (process.env.NODE_ENV !== "test") {
+// Only start listening when this file is run directly (not when imported by the tests).
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT) || 3000;
   const app = createApp(buildStore(), required("MCP_SECRET"));
   app.listen(port, () => {
