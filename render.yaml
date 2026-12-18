@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sheets-crm-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: SHEET_ID
+        sync: false
+      - key: SHEET_NAME
+        value: Contacts
+      - key: MCP_SECRET
+        sync: false
